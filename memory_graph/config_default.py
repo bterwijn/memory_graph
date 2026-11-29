@@ -118,6 +118,7 @@ def layout(horizontal = None):
 def spline(splines = None):
     """ Set the graphviz 'splines' attribute (e.g. 'polyline', 'ortho', 'curved', 'line', 'spline'), None restores the default. """
     config.splines = 'spline' if splines is None else splines
+splines = spline  # alias for backward compatibility
 
 def ranksep(ranksep = None):
     """ Set the graphviz 'ranksep' attribute (separation between ranks in inches), None restores the default. """
