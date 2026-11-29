@@ -212,14 +212,13 @@ mg.layout(False)  # vertical layout
 
 splines = ['polyline', 'ortho', 'curved', 'line', 'spline']
 for s in splines:
-    mg.spline(s)
-    print(s)
+    mg.spline(s); print('spline type:', s)
 mg.spline(None)  # restore default
 
 for s in range(10):
     mg.ranksep(0.5 + s * 0.2)  # separation between ranks in inches
 mg.ranksep(None) # restore default
-del data, s
+del data, splines, s
 
 
 # Font
