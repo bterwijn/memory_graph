@@ -115,7 +115,7 @@ def layout(horizontal = None):
     else:
         config.horizontal = horizontal
 
-def spline(splines = None):
+def splines(splines = None):
     """ Set the graphviz 'splines' attribute (e.g. 'polyline', 'ortho', 'curved', 'line', 'spline'), None restores the default. """
     config.splines = 'spline' if splines is None else splines
 splines = spline  # alias for backward compatibility
