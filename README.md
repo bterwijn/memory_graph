@@ -1125,11 +1125,11 @@ Different aspects of memory_graph can be configured. The default configuration c
 
 ## Functions ##
 
-- **mg.layout(horizontal: bool = None)**
-  - Set graph layout to 'True' for horizontal, 'False' for vertical, or 'None' to toggle.
-
 - **mg.dark_mode(b: bool = None)**
   - Set dark mode to 'True' or 'False', or 'None' to toggle.
+
+- **mg.layout(horizontal: bool = None)**
+  - Set graph layout to 'True' for horizontal, 'False' for vertical, or 'None' to toggle.
 
 - **mg.transparent_background(b: bool = None)**
   - Set transparent background to 'True' or 'False', or 'None' to toggle.
