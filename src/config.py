@@ -19,6 +19,7 @@ del a
 myfloats = [1.23456789, 2.3456789, 3.456789]
 mg.config.precision = 3     # round floats to just 3 decimals
 mg.config.precision = None  # no rounding
+del myfloats
 
 
 # Type Labels
@@ -212,6 +213,7 @@ mg.layout(False)  # vertical layout
 splines = ['polyline', 'ortho', 'curved', 'line', 'spline']
 for s in splines:
     mg.spline(s)
+    print(s)
 mg.spline(None)  # restore default
 
 for s in range(10):
