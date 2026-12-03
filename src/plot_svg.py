@@ -6,7 +6,6 @@ def save_svg_plot(data, filename, width=800, height=600):
     n = max(len(data) - 1, 1)
     points = ' '.join(f'{i * width / n:.1f},{height - (v - lo) * height / span:.1f}'
                       for i, v in enumerate(data))
-    #print(points)
     with open(filename, 'w') as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
                 f'<rect width="100%" height="100%" fill="white"/>'
