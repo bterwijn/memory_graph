@@ -1078,6 +1078,9 @@ Different aspects of memory_graph can be configured. The default configuration c
 - ***mg.config.max_string_length*** : int
   - The maximum length of strings shown in the graph. Longer strings will be truncated.
 
+- ***mg.config.precision*** : int
+  - Round floats to this number of decimals, default None (no rouding).
+
 - ***mg.config.embedded_types*** : set[type]
   - Holds all types for which no separate node is drawn but that are embedded in their parent Node.
 
@@ -1122,14 +1125,20 @@ Different aspects of memory_graph can be configured. The default configuration c
 
 ## Functions ##
 
-- **mg.layout(horizontal: bool = None)**
-  - Set graph layout to 'True' for horizontal, 'False' for vertical, or 'None' to toggle.
-
 - **mg.dark_mode(b: bool = None)**
   - Set dark mode to 'True' or 'False', or 'None' to toggle.
 
+- **mg.layout(horizontal: bool = None)**
+  - Set graph layout to 'True' for horizontal, 'False' for vertical, or 'None' to toggle.
+
 - **mg.transparent_background(b: bool = None)**
   - Set transparent background to 'True' or 'False', or 'None' to toggle.
+
+- **mg.splines(splines: str = None)**
+  - Set the graphviz [splines attribute](https://graphviz.org/docs/attrs/splines/) (e.g. 'polyline', 'ortho', 'curved', 'line', 'spline'), 'None' restores the default.
+
+- **mg.ranksep(ranksep: str = None)**
+  - Set the graphviz [ranksep attribute](https://graphviz.org/docs/attrs/ranksep/) (separation between ranks, say "2.0"), 'None' restores the default.
 
 ## Simplified Graph ##
 Memory_graph simplifies the visualization (and the viewer's mental model) by **not** showing separate nodes for immutable types like `bool`, `int`, `float`, `complex`, and `str` by default. This simplification can sometimes be slightly misleading. As in the example below, after a shallow copy, lists `a` and `b` technically share their `int` values, but the graph makes it appear as though `a` and `b` each have their own copies. However, since `int` is immutable, this simplification will never lead to unexpected changes (changing `a`'s ints won’t affect `b`) so will never result in bugs.
@@ -1548,6 +1557,7 @@ import memory_graph as mg
 import numpy as np
 mg.extend_numpy()
 np.random.seed(0) # use same random numbers each run
+mg.config.precision = 3 # round floats to just 3 decimals
 
 matrix = np.matrix([[i*5+j for j in range(4)] for i in range(5)])
 ndarray_1d = np.array([1.1, 2, 3, 4, 5])

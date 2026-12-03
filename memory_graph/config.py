@@ -30,6 +30,9 @@ type_to_string = { }
 type_to_node = { }
 
 horizontal = False
+precision = None
+splines = 'spline'
+ranksep = None
 color_mode_dark = False
 transparent_background = False
 foreground_color = None

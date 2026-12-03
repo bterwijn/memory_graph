@@ -32,7 +32,8 @@ def extend_numpy():
     import numpy as np
 
     config.embedded_types |= get_numpy_immutables()
-    config.type_to_node[np.matrix] = lambda data : Node_Table(data, np.asarray(data)) # convert to ndarray to avoid infinite recursion due to index issue
+    # np.asarray converts matrix to ndarray to avoid infinite recursion due to index issue
+    config.type_to_node[np.matrix] = lambda data : ndarray_to_node(data, np.asarray(data))
     config.type_to_node[np.ndarray] = lambda data : ndarray_to_node(data, data)
 
     config_default.type_to_color_light[np.ndarray] = "hotpink1"
