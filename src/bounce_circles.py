@@ -1,4 +1,3 @@
-
 from PIL import Image, ImageDraw
 import random
 
@@ -6,15 +5,15 @@ mg.config.precision = 2
 
 def main():
     N = 7
-    width = 800
-    height = 600
-    init_max_speed = 10
-    rad = 20
-    circles = [Circle(rad,
-                      x = rad + random.random()*(width-rad*2),
-                      y = rad + random.random()*(height-rad*2),
-                      dx = random.random() * 2 * init_max_speed - init_max_speed,
-                      dy = 0)
+    width, height = 800, 600
+    max_speed = 10
+    min_rad, max_rad = 10, 20
+    circles = [Circle(
+                  rad = min_rad + random.random() * (max_rad - min_rad),
+                  x   = rad + random.random() * (width - rad*2),
+                  y   = rad + random.random() * (height - rad*2),
+                  dx  = random.random() * 2 * max_speed - max_speed,
+                  dy  = 0)
                for _ in range(N)]
     while True:
         for c in circles:
@@ -47,9 +46,9 @@ class Circle:
         self.dy -= 0.05  # gravity
 
     def bounce_walls(self, width, height):
-        if self.x < self.rad//2 or self.x > width-self.rad//2:
+        if self.x < self.rad or self.x > width-self.rad:
             self.dx = -self.dx
-        if self.y < self.rad//2 or self.y > height-self.rad//2:
+        if self.y < self.rad or self.y > height-self.rad:
             self.dy = -self.dy
         
     def in_collision(self, other):
