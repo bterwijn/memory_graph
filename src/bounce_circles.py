@@ -7,9 +7,8 @@ def main():
     N = 7
     width, height = 800, 600
     max_speed = 10
-    min_rad, max_rad = 10, 20
-    circles = [Circle(
-                  rad = min_rad + random.random() * (max_rad - min_rad),
+    rad = 20
+    circles = [Circle(rad,
                   x   = rad + random.random() * (width - rad*2),
                   y   = rad + random.random() * (height - rad*2),
                   dx  = random.random() * 2 * max_speed - max_speed,
