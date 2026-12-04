@@ -1434,7 +1434,7 @@ mg.show(locals())
 
 Or see it in the [Memory Graph Web Debugger](https://memory-graph.com/#micropip=matplotlib&codeurl=https://raw.githubusercontent.com/bterwijn/memory_graph/refs/heads/main/src/matplotlib.py&timestep=0.1&play).
 
-As Matplotlib can be slow, consider [creating your own SVG file](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/memory_graph/refs/heads/main/src/plot_svg.py&timestep=0.001&play&play_button=step_over) for speed or many other ways of image generation.
+As Matplotlib can be slow, consider [creating your own SVG file](https://memory-graph.com/#codeurl=https://raw.githubusercontent.com/bterwijn/memory_graph/refs/heads/main/src/plot_svg.py&timestep=0.001&play&play_button=step_over) for speed, or [use Pillow to create images](https://memory-graph.com/#micropip=pillow&codeurl=https://raw.githubusercontent.com/bterwijn/memory_graph/refs/heads/main/src/bounce_circles.py&breakpoints=26&timestep=0&play&play_button=continue), or use many other ways.
 
 ## Collapse Type ##
 
