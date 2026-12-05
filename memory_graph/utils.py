@@ -133,19 +133,44 @@ def is_not_state(obj):
         'method-wrapper',
     }
 
+def is_own_function_definition(key, value):
+    """ Returns 'True' if 'value' is a function/method defined under its own name 'key', e.g. a
+    module-level 'def add(): ...' binds the name 'add' to a function whose '__name__' is also
+    'add'. Such a binding is just a normal function definition, not state. A variable that
+    references a function under a different name (e.g. 'a = add') is still considered state. """
+    if not isinstance(value, (types.FunctionType, types.MethodType,
+                              types.BuiltinFunctionType, types.BuiltinMethodType)):
+        return False
+    return getattr(value, '__name__', None) == key
+
 def filter_dict(dictionary):
-    """ Filters out the unwanted dict attributes. """
-    if '__name__' in dictionary: 
-        return [ # filter classes and modules, no non-state allowed as values
+    """ Filters out the unwanted dunder attributes of a plain 'dictionary' or stack frame
+    (locals()/globals()). Non-state values like functions are allowed since a dictionary or
+    stack frame is considered state, e.g. a variable can point to a function. Modules are
+    assumed to have no state and are never shown. If 'dictionary' looks like a module namespace
+    (has a '__name__' key, e.g. the global '<module>' stack frame) functions bound under their
+    own name are also filtered out, since those are normal function definitions rather than
+    variables (state) referencing a function. """
+    is_module_namespace = '__name__' in dictionary
+    return [
             (k,v) for k, v in dictionary.items() if
             not (type(k) is str and k.startswith('__')) and
             not isinstance(v,types.ModuleType) and
+            not (is_module_namespace and is_own_function_definition(k, v))
+            ]
+
+def filter_class_dict(dictionary):
+    """ Filters out the unwanted attributes of a class' or module's '__dict__'. If 'dictionary'
+    looks like a class or module namespace (has a '__name__' key) then non-state values such as
+    functions and methods are also filtered out, since there can be too many of them to show and
+    they are not considered state. Otherwise (e.g. a plain instance's '__dict__') behaves like
+    'filter_dict'. """
+    if '__name__' in dictionary: 
+        return [ # filter classes and modules, no non-state allowed as values
+            (k,v) for k, v in filter_dict(dictionary) if
             not is_not_state(v)
                 ]
-    return  [ # filter dictionaries, non-state allowed as values
-            (k,v) for k, v in dictionary.items() if
-            not (type(k) is str and k.startswith('__'))
-            ]
+    return filter_dict(dictionary)
 
 def filter_type_attributes(tuples):
     """ Filters out the unwanted type attributes (class/static methods). """

@@ -26,7 +26,7 @@ def read_nodes(data):
         if (to_node):
             return to_node(data)
         elif utils.has_dict_attributes(data): # for user defined classes
-            return Node_Key_Value(data, utils.filter_dict(utils.get_dict_attributes(data)) )
+            return Node_Key_Value(data, utils.filter_class_dict(utils.get_dict_attributes(data)) )
         elif utils.is_finite_iterable(data): # for lists, tuples, sets, ...
             return Node_Linear(data, data)
         else:
