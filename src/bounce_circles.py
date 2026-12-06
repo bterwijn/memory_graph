@@ -22,7 +22,8 @@ def main():
                 if  c.in_collision(other):
                     c.swap_speed(other)
                     c.set_pos(prev_pos)  # move back out of collision
-            c.bounce_walls(width, height)
+            if c.bounce_walls(width, height):
+                c.set_pos(prev_pos)  # move back from wall
         save_plot("plot.png", circles, width, height)
 
 class Circle:
@@ -45,10 +46,14 @@ class Circle:
         self.dy -= 0.05  # gravity
 
     def bounce_walls(self, width, height):
+        does_bounce = False
         if self.x < self.rad or self.x > width-self.rad:
             self.dx = -self.dx
+            does_bounce = True
         if self.y < self.rad or self.y > height-self.rad:
             self.dy = -self.dy
+            does_bounce = True
+        return does_bounce
         
     def in_collision(self, other):
         if self is other:
