@@ -67,10 +67,10 @@ class Circle:
         self.dx, other.dx = other.dx, self.dx  
         self.dy, other.dy = other.dy, self.dy
 
-def save_plot(filename, data, width, height):
+def save_plot(filename, circles, width, height):
     img = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(img)
-    for c in data:
+    for c in circles:
         x = c.x
         y = height - c.y
         r = c.rad
